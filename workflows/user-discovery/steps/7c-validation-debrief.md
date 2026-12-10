@@ -11,7 +11,7 @@ phase 7; it does not reopen the field debrief.
 - Every finding rests on evidence `VAL-00X-NN`.
 - Report what people did. What they said they would do is a weaker signal: label it.
 - Every "what they did" carries one of three marks: **alone** (nobody pointed the way), **guided** (the moderator gave a hint or an answer first) or **induced** (the idea came from the moderator and ended attributed to the person). A task that someone finished only after a hint did not work alone.
-- **The headline separates two things: where something happened and how it was reached.** "Five of seven reached the form" says where; "two did it alone, three guided" says how. Never put the first without the second in a title or a slide.
+- **The headline separates two things: where something happened and how it was reached.** "Five of seven reached the form" says where; "two did it alone, three guided" says how. Never put the first without the second in a title or a slide. Before a headline is rewritten because of an objection, show the researcher the table case by case: the same row can count differently depending on what is measured.
 - **Say how much of it was seen.** In a session on a screen, a count of what people did also says how many of its rows were seen in the video and how many are `deduced` from the transcript (see `7b`). A deduced row can point to where to look; it does not carry a "worked" on its own.
 - An `induced` row never supports "this worked". It is a lead for the next round.
 - **A failure has a cause, and the cause decides what it is.** Every place where someone did not get through carries one: `prototype` (it broke: a bug, a broken link, a screen that was not ready, a missing account), `design` (it worked and the person could not understand or find it) or `undetermined` (the video and the transcript do not say). **A `prototype` failure is not a finding about the person and does not count toward "X of N"**: it goes to the team as a fix, and the count says how many cells were left out for it. `undetermined` is a lead, never a result.
@@ -81,7 +81,7 @@ a provisional line into `findings.md` or into a report.
 
 ## Optional, on request: the minute and the clip
 
-When the sessions were on a screen and the findings will play moments of them, two scripts help. `scripts/locate_quotes.py` finds the minute of each quote in the video (the recorder's transcript can be off by minutes). `scripts/cut_clips.py` cuts the clip, burns the captions in, checks that it says the quote and makes a thumbnail. Neither is needed to close this step; both pay off most with a prototype shown on screen. Choose each clip against the title of the finding it illustrates, not by topic, and use only a clip whose check gave `ok: true`. Method, limits and privacy: `docs/quote-clips.md`.
+When the sessions were on a screen and the findings will play moments of them, two scripts help. `scripts/locate_quotes.py` finds the minute of each quote in the video (the recorder's transcript can be off by minutes). `scripts/cut_clips.py` cuts the clip, burns the captions in, checks that it says the quote and makes a thumbnail. Neither is needed to close this step; both pay off most with a prototype shown on screen. A quote that `locate_quotes.py` marks `weak` or `not_found` is never cited with the transcript minute: stop, and take the minute by hand (the recorder's minute minus the session's offset), checked against the video. Choose each clip against the title of the finding it illustrates, not by topic, and use only a clip whose check gave `ok: true`. Method, limits and privacy: `docs/quote-clips.md`.
 
 ## Quality criteria
 
@@ -90,6 +90,7 @@ When the sessions were on a screen and the findings will play moments of them, t
 - Every capture or clip used was checked at three frames and shows no sensitive data (see 7b).
 - In a session on a screen, every count says how many rows were seen in the video and how many are deduced.
 - Every failure has a cause, and no `prototype` failure is counted as a finding about the person.
+- Every moment where a person decides (applies, does not apply, drops out) is listed per person from the session notes, and each one appears in the findings with its cause or is discarded in writing. A cause that sits in the client's content is a recommendation for the client, never "no adjustment".
 - When the analysis guide exists, each bet was hunted for its refuter and the result is written.
 - Each change points at the finding that asks for it, and says how big it is.
 - Each finding has a count and an evidence ID.
