@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.4.2 - 2026-12-09
+
+Lessons from closing validation rounds.
+
+- **Every decision moment is accounted for.** `7c` lists, per person, each moment where they
+  decide (apply, do not apply, drop out); each one reaches the findings with its cause or is
+  discarded in writing. A cause that sits in the client's own content is a recommendation for
+  the client.
+- **A weak or missing quote match never takes the transcript minute.** When `locate_quotes.py`
+  gives `weak` or `not_found`, the minute is taken by hand and checked against the video.
+- **A headline is rewritten only after the case-by-case table is shown**, because the same row
+  can count differently depending on what is measured.
+- **Clips are read before they are used:** burned captions against the transcript, the question
+  that names what the answer refers to, interruptions cut, three to five frames checked.
+- **The report is one piece per round**, readable by the client and by the designer, with each
+  adjustment as a card that carries its evidence, its status and its recommendation.
+- **Links take their ID from the storage's own API**, and the deliverables folder is built by
+  script with a dry run.
+- **The owner reviews change by change**, before and after, and the next round brings back only
+  what is new.
+
 ## 3.4.1 - 2026-11-17
 
 The method's files now agree with each other and with what the installer does.
