@@ -136,6 +136,12 @@ builds a plan with phases 1 to 3, or _"I already did the interviews"_ and it
 builds one that starts at phase 4. Skipped phases are recorded as what you are
 assuming by skipping them, so the gap stays visible instead of disappearing.
 
+## Lesson in Spanish
+
+A self-contained lesson in Spanish (Castilian) that walks through the method: [`docs/lesson/es/index.html`](docs/lesson/es/index.html). Download the folder and open the file in a browser.
+
+[![The eight pieces, from alignment to final report](docs/lesson/es/diagramas/01-recorrido-de-fases.svg)](docs/lesson/es/index.html)
+
 ## The Guide's four actions
 
 At every gate, the Guide recommends an action:

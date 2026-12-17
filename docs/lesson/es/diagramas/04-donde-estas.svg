@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" width="1200" height="736" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Mapa: dónde estás en el proceso</title>
+<desc id="d">Tabla de ocho filas para ubicarse: qué archivo aparece en la carpeta discovery, en qué fase está el proyecto y qué archivo abrir ahora. Incluye tres reglas para leer el mapa.</desc>
+<rect width="1200" height="736" fill="#FFFFFF"/>
+<text x="600" y="34" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >Mapa: dónde estás en el proceso</text>
+<rect x="16" y="52" width="1168" height="38" rx="6" fill="#1B2433" stroke="#1B2433" stroke-width="1"/>
+<text x="70" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Lo que ves en tu carpeta discovery/</text>
+<text x="654" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Estás en</text>
+<text x="918" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Abrí ahora</text>
+<line x1="40" y1="130" x2="40" y2="564" stroke="#1B2433" stroke-width="3"/>
+<rect x="64" y="100" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="127.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="132.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >1</text>
+<text x="80" y="121" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Solo lo instalado: 11 archivos y</text>
+<text x="80" y="140" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >el brief con lo que contaste</text>
+<text x="654" y="132.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Investigación previa</text>
+<rect x="914" y="110" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="132.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >1-desk-research/brief.md</text>
+<rect x="64" y="162" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="189.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="194.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >2</text>
+<text x="80" y="183" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparecen profiles.md y recruiting.md</text>
+<text x="80" y="202" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en 2-profiling/</text>
+<text x="654" y="194.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Perfilado</text>
+<rect x="914" y="172" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="194.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >2-profiling/recruiting.md</text>
+<rect x="64" y="224" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="251.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="256.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >3</text>
+<text x="80" y="253" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece guide.md en 3-guide/</text>
+<text x="654" y="256.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >La guía</text>
+<rect x="914" y="234" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="256.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >3-guide/guide.md</text>
+<rect x="64" y="286" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="313.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="318.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >4</text>
+<text x="80" y="307" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece 0-index.md y una nota</text>
+<text x="80" y="326" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >INT-001-name-surname.md</text>
+<text x="654" y="318.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >El campo</text>
+<rect x="914" y="296" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="318.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >4-field/0-index.md</text>
+<rect x="64" y="348" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="375.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="380.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >5</text>
+<text x="80" y="369" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparecen findings.md y principles.md</text>
+<text x="80" y="388" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en 5-debrief/</text>
+<text x="654" y="380.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Síntesis</text>
+<rect x="914" y="358" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="380.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<rect x="64" y="410" width="1120" height="54" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="40" cy="437.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="442.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >6</text>
+<text x="80" y="439" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece concepts.md en 6-ideation/</text>
+<text x="654" y="442.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Ideación (a demanda)</text>
+<rect x="914" y="420" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="442.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >6-ideation/concepts.md</text>
+<rect x="64" y="472" width="1120" height="54" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="40" cy="499.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="504.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >7</text>
+<text x="80" y="501" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece tasks.md en 7-validation/</text>
+<text x="654" y="504.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Validación (a demanda)</text>
+<rect x="914" y="482" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="504.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >7-validation/tasks.md</text>
+<rect x="64" y="534" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="561.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="566.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >8</text>
+<text x="80" y="563" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece summary.md en 8-report/</text>
+<text x="654" y="566.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Informe</text>
+<rect x="914" y="544" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="566.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >8-report/summary.md</text>
+<rect x="16" y="600" width="1168" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="34" y="626" font-size="15" fill="#9A4A07" font-weight="bold" text-anchor="start" >Tres reglas para leer este mapa</text>
+<text x="34" y="650" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >1. Una carpeta aparece cuando entrás a su fase, no cuando la cerrás. Para saber si está cerrada, preguntale a la AI.</text>
+<text x="34" y="672" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >2. Si no sabés dónde estás, escribí «cómo vamos» o «status»: la AI lee _engine/state.yaml y te contesta.</text>
+<text x="34" y="694" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >3. Una fase que falta puede ser una fase que tu plan salteó (queda anotado qué suponés al saltarla).</text>
+</svg>
