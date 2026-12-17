@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empat.ia: lección a fondo para arrancar un proyecto de discovery</title>
+<style>
+:root{--ink:#1B2433;--muted:#475467;--line:#D5DBE3;--soft:#F3F5F8;--hum:#9A4A07;--humf:#FDF1DC;--ai:#0B6B63;--aif:#DDF3EF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+.col{max-width:68ch}
+h1,h2,h3,.meta,.toc,figcaption,th,.tag,footer,summary{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.meta{font-size:15px;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:0 0 22px;letter-spacing:-.01em;max-width:24ch}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.25;margin:56px 0 14px;max-width:34ch}
+h3{font-size:18px;margin:26px 0 6px}
+p{margin:0 0 16px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;background:var(--soft);padding:16px 18px;border-radius:8px;overflow-x:auto;margin:0 0 18px}
+pre code{background:none;padding:0;font-size:inherit}
+ul,ol{padding-left:1.3em;margin:0 0 16px}
+li{margin:0 0 6px}
+a{color:var(--ai)}
+.toc{background:var(--soft);border-radius:8px;padding:14px 20px;font-size:15.5px;margin:0 0 8px;max-width:68ch}
+.toc ol{margin:6px 0 0;padding-left:1.2em}
+.toc li{margin:0 0 3px}
+.macro{border-top:2px solid var(--ink);padding-top:16px;margin-top:26px}
+table{border-collapse:collapse;width:100%;max-width:68ch;font-size:16px;margin:0 0 18px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:14px}
+figure{margin:26px 0 30px;padding:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.scroll svg{display:block;width:100%;min-width:860px;height:auto}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:8px;max-width:90ch}
+.hint{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 0 18px}
+.box{border-radius:8px;padding:12px 16px;font-size:16.5px;line-height:1.55}
+.box h3{margin:0 0 6px;font-size:16px}
+.box ul{margin:0;padding-left:1.1em}
+.box.hum{background:var(--humf)} .box.hum h3{color:var(--hum)}
+.box.ai{background:var(--aif)} .box.ai h3{color:var(--ai)}
+.box.soft{background:var(--soft)}
+.distill{background:var(--ink);color:#fff;border-radius:10px;padding:22px 26px;margin:22px 0;max-width:68ch}
+.distill p{margin:0}
+.distill .big{font-size:22px;line-height:1.35;font-weight:bold;margin-bottom:10px}
+.distill .why{color:#D5DBE3;font-size:16.5px}
+details{background:var(--soft);border-radius:8px;padding:10px 16px;margin:0 0 10px;max-width:68ch}
+summary{cursor:pointer;font-weight:600;font-size:16px}
+details p{margin:10px 0 4px;font-size:16.5px}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:700px){body{font-size:17px}.two{grid-template-columns:1fr}.hint{display:block;font:13px -apple-system,Helvetica,Arial,sans-serif;color:var(--muted);margin-top:6px}}
+@media print{
+@page{size:A4;margin:15mm}
+body{font-size:11pt;line-height:1.5}
+.wrap{padding:0;max-width:none}
+.scroll{overflow:visible;border:none}
+.scroll svg{min-width:0}
+figure,.box,.distill,details,table,pre,.toc{break-inside:avoid}
+h2,h3{break-after:avoid}
+.distill{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.distill .why{color:var(--muted)}
+details{open:true}
+.toc a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<p class="meta">Lección a fondo · ~15 min · para quien nunca usó Empat.ia y quiere arrancar</p>
+<h1>Empat.ia te acompaña a descubrir a tus usuarios, pero las entrevistas las hacés vos</h1>
+<nav class="toc" aria-label="Índice">
+<strong>En esta lección</strong>
+<ol>
+<li><a href="#que-es">Qué es y qué no es</a></li>
+<li><a href="#fases">Las ocho piezas y el plan</a></li>
+<li><a href="#reparto">Quién hace qué</a></li>
+<li><a href="#criterio">Dónde entra tu criterio</a></li>
+<li><a href="#instalar">Cómo se instala y se arranca</a></li>
+<li><a href="#final">Qué te llevás al final</a></li>
+<li><a href="#mapa">Mapa: dónde estás</a></li>
+</ol>
+</nav>
+</header>
+
+<section class="col macro">
+<p><strong>De qué se trata.</strong> Empat.ia es un método instalable para hacer discovery de usuarios con Design Thinking. Funciona en tándem: vos hablás con la gente, y una AI (Claude o Codex) te guía, ordena la evidencia y arma los documentos. Es un repo público de GitHub (<code>brunogiel/Empat.ia</code>). Termina en principios de diseño que se rastrean hasta lo que dijo una persona real.</p>
+<p><strong>La tensión.</strong> Una AI resume una entrevista en segundos, así que es fácil armar un proyecto de discovery sin hablar con nadie. El método no lo permite: las entrevistas quedan con vos.</p>
+<p><strong>En dos minutos:</strong></p>
+<ul>
+<li><strong>Qué es:</strong> un copiloto de AI para hacer discovery. No entrevista por vos.</li>
+<li><strong>Cómo arrancás:</strong> pegás un mensaje en Claude o Codex (<a href="#instalar">sección 5</a>).</li>
+<li><strong>Cómo sabés dónde estás:</strong> escribís «cómo vamos» o mirás qué archivos hay en <code>discovery/</code> (<a href="#mapa">sección 7</a>).</li>
+</ul>
+</section>
+
+<section id="que-es" class="col">
+<h2>Empat.ia es un copiloto: sin entrevistas reales, el método no funciona</h2>
+<p>Lo que hace por vos:</p>
+<ul>
+<li>Te guía por el proceso y crea una carpeta <code>discovery/</code> dentro de tu proyecto.</li>
+<li>Separa hechos, supuestos e inferencias, y no te deja confundirlos.</li>
+<li>Convierte el material crudo de cada entrevista en evidencia atómica y rastreable, antes de escribir un solo insight.</li>
+<li>Te ofrece un consejo de agentes (economista, sociólogo, filósofo y otros) cuando una decisión necesita más presión.</li>
+<li>Te muestra siempre dónde estás, qué hiciste y qué sigue.</li>
+</ul>
+<div class="two">
+<div class="box hum"><h3>Lo que NO es</h3><ul>
+<li>No entrevista por vos.</li>
+<li>No reemplaza el trabajo de campo.</li>
+<li>No reemplaza el juicio profesional en investigación de alto riesgo (médica, legal, financiera, usuarios vulnerables). Ahí consultá con un investigador senior.</li>
+</ul></div>
+<div class="box ai"><h3>Lo que necesitás</h3><ul>
+<li>Una cuenta paga de Claude o de Codex.</li>
+<li>10-12 entrevistas con usuarios reales, hechas por vos.</li>
+<li>Al menos una semana de dedicación en serio.</li>
+</ul></div>
+</div>
+<p>El método vigila esto. Desde la fase 4, la Guía mira el contador de entrevistas. Si pasaron más de siete días desde el arranque y sigue en cero, te lo dice antes que nada. Después pregunta qué te frena. Los siete días son el valor por defecto de <code>state.yaml</code>. Preparar no es evidencia.</p>
+<p>Sirve a fundadores en etapa temprana, Product Managers, UX Researchers, dueños de pymes que repiensan un servicio, estudiantes y equipos de innovación. Además de los requisitos de arriba, pide ganas de aprender de tus usuarios.</p>
+</section>
+
+<section id="fases" class="col">
+<h2>El método tiene ocho piezas, y el orden lo fija el plan que aprobás</h2>
+<p>El método avanza por ocho piezas. Cada una tiene su carpeta numerada dentro de <code>discovery/</code>. Los nombres de las carpetas quedan en inglés a propósito: son la plomería del método.</p>
+</section>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 632" role="img" aria-labelledby="t1 d1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t1">El recorrido de Empat.ia en ocho piezas</title>
+<desc id="d1">Ocho piezas en orden: investigación previa, perfilado, guía, campo, síntesis, ideación (a demanda), prototipo y validación (a demanda) e informe. Cada pieza muestra su tiempo estimado y su carpeta.</desc>
+<rect width="1200" height="632" fill="#FFFFFF"/>
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<text x="600" y="38" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >El recorrido de Empat.ia: ocho piezas, un plan</text>
+<rect x="16" y="70" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="46" cy="102" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="46" y="108" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >1</text>
+<text x="74" y="100" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Investigación previa</text>
+<text x="74" y="119" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Desk research</text>
+<text x="34" y="154" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Alineación, desafío, mercado,</text>
+<text x="34" y="173" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >lo que sabés y lo que suponés</text>
+<text x="34" y="205" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >2-5 hs</text>
+<text x="34" y="238" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >1-desk-research/</text>
+<path d="M282,170 L312,170" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="318" y="70" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="348" cy="102" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="348" y="108" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >2</text>
+<text x="376" y="100" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Perfilado</text>
+<text x="376" y="119" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Profiling</text>
+<text x="336" y="154" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Con quién hablar y cómo llegar.</text>
+<text x="336" y="173" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >El reclutamiento arranca acá</text>
+<text x="336" y="205" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >2-5 días</text>
+<text x="336" y="238" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >2-profiling/</text>
+<path d="M584,170 L614,170" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="620" y="70" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="650" cy="102" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="650" y="108" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >3</text>
+<text x="678" y="100" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >La guía</text>
+<text x="678" y="119" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Guide</text>
+<text x="638" y="154" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Las preguntas y cómo trabaja</text>
+<text x="638" y="173" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >el equipo en la sala</text>
+<text x="638" y="205" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >1-2 hs</text>
+<text x="638" y="238" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >3-guide/</text>
+<path d="M886,170 L916,170" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="922" y="70" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="952" cy="102" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="952" y="108" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >4</text>
+<text x="980" y="100" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >El campo</text>
+<text x="980" y="119" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Field</text>
+<text x="940" y="154" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Entrevistas y, si aplica, observación.</text>
+<text x="940" y="173" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Una nota por persona</text>
+<text x="940" y="205" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >1-3 semanas</text>
+<text x="940" y="238" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >4-field/</text>
+<rect x="16" y="330" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="46" cy="362" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="46" y="368" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >5</text>
+<text x="74" y="360" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Síntesis</text>
+<text x="74" y="379" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Debrief</text>
+<text x="34" y="414" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Cruzar todo hasta llegar a</text>
+<text x="34" y="433" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >principios de diseño</text>
+<text x="34" y="465" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >3-5 hs</text>
+<text x="34" y="498" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/</text>
+<path d="M282,430 L312,430" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="318" y="330" width="262" height="200" rx="10" fill="#F6F8FA" stroke="#475467" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="348" cy="362" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="348" y="368" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >6</text>
+<text x="376" y="360" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Ideación</text>
+<text x="376" y="379" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Ideation</text>
+<text x="336" y="414" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >De las preguntas «¿Cómo</text>
+<text x="336" y="433" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >podríamos…?» a 3-5 conceptos</text>
+<text x="336" y="465" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >2-4 hs</text>
+<text x="336" y="498" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >6-ideation/</text>
+<text x="566" y="498" font-size="13" fill="#475467" font-weight="bold" text-anchor="end" >a demanda</text>
+<path d="M584,430 L614,430" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="620" y="330" width="262" height="200" rx="10" fill="#F6F8FA" stroke="#475467" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="650" cy="362" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="650" y="368" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >7</text>
+<text x="678" y="360" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Prototipo y validación</text>
+<text x="678" y="379" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Validation</text>
+<text x="638" y="414" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Poner algo frente a gente:</text>
+<text x="638" y="433" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >qué hacen, no qué dicen</text>
+<text x="638" y="465" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >1-2 semanas</text>
+<text x="638" y="498" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >7-validation/</text>
+<text x="868" y="498" font-size="13" fill="#475467" font-weight="bold" text-anchor="end" >a demanda</text>
+<path d="M886,430 L916,430" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="922" y="330" width="262" height="200" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<circle cx="952" cy="362" r="18" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="952" y="368" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >8</text>
+<text x="980" y="360" font-size="17" fill="#1B2433" font-weight="bold" text-anchor="start" >Informe</text>
+<text x="980" y="379" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >Report</text>
+<text x="940" y="414" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >El cierre de todo el proyecto,</text>
+<text x="940" y="433" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en una página</text>
+<text x="940" y="465" font-size="14" fill="#9A4A07" font-weight="bold" text-anchor="start" >1-2 hs</text>
+<text x="940" y="498" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" >8-report/</text>
+<path d="M1053.0,273 L1053.0,300 L147.0,300 L147.0,324" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar1)"/>
+<rect x="16" y="548" width="1168" height="64" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5"/>
+<text x="34" y="574" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Cada fase cierra con un gate: la Guía recomienda Avanzar, Profundizar, Cuestionar o Consejo. Vos decidís.</text>
+<text x="34" y="598" font-size="14" fill="#475467" font-weight="normal" text-anchor="start" >El orden lo fija el plan que aprobás en el brief, no los números de las carpetas. Las piezas con borde punteado son a demanda.</text>
+</svg>
+</div>
+<p class="hint">Deslizá para ver el diagrama completo.</p>
+<figcaption>Diagrama 1. Las ocho piezas, con el tiempo estimado de cada una y su carpeta. También como archivo suelto: <code>diagramas/01-recorrido-de-fases.svg</code>.</figcaption>
+</figure>
+<section class="col">
+<p>Un detalle cambia cómo leer el diagrama. <strong>El orden lo fija el plan, no los números de las carpetas.</strong> El brief cierra con un plan: qué piezas usa tu proyecto, en qué orden y quién hace cada una. Ideación (6) y validación (7) son a demanda. El informe (8) no: todo plan cierra con él.</p>
+<p>No tenés que correr todo. Si decís «solo quiero la guía», la Guía arma un plan con las fases 1 a 3. Si decís «ya hice las entrevistas», arma uno que arranca en la 4. Una pieza saltada queda registrada como lo que suponés por no hacerla, así el hueco se ve en vez de desaparecer.</p>
+<h3>Cada fase cierra con un gate</h3>
+<p>En cada gate la Guía te recomienda una de cuatro acciones:</p>
+<ul>
+<li><strong>Avanzar:</strong> el material alcanza, pasamos a la etapa siguiente.</li>
+<li><strong>Profundizar:</strong> hay base, pero falta profundidad antes de seguir.</li>
+<li><strong>Cuestionar:</strong> hay supuestos peligrosos o definiciones flojas, probémoslos antes de avanzar.</li>
+<li><strong>Consejo:</strong> la decisión merece voces externas con otras lentes.</li>
+</ul>
+<p>La Guía propone y vos elegís. Podés ir contra su recomendación: te muestra el riesgo, registra el supuesto y sigue.</p>
+</section>
+
+<section id="reparto" class="col">
+<h2>En cada fase la AI prepara y ordena, y vos hacés lo que no se puede delegar</h2>
+</section>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t2 d2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t2">Reparto entre la persona y la AI en cada fase</title>
+<desc id="d2">Para cada una de las ocho fases, qué hace la persona y qué hace la AI. La persona hace las entrevistas, modera las sesiones de validación y decide en cada gate. La AI prepara, procesa, verifica y redacta.</desc>
+<rect width="1200" height="760" fill="#FFFFFF"/>
+<text x="600" y="38" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >Quién hace qué en cada fase</text>
+<rect x="16" y="58" width="230" height="40" rx="6" fill="#1B2433" stroke="#1B2433" stroke-width="1"/>
+<text x="131" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >FASE</text>
+<rect x="262" y="58" width="444" height="40" rx="6" fill="#9A4A07" stroke="#9A4A07" stroke-width="1"/>
+<text x="484.0" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA PERSONA (vos)</text>
+<rect x="722" y="58" width="462" height="40" rx="6" fill="#0B6B63" stroke="#0B6B63" stroke-width="1"/>
+<text x="953.0" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA AI (Claude o Codex)</text>
+<rect x="16" y="108" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="142.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="147.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >1</text>
+<text x="66" y="147.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Investigación previa</text>
+<rect x="262" y="108" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="136" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Cuenta el proyecto, acuerda el desafío</text>
+<text x="278" y="156" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >y aprueba el plan de piezas</text>
+<rect x="722" y="108" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="136" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Pregunta, pre-llena el brief, investiga el</text>
+<text x="738" y="156" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >mercado con fuentes y separa hechos de supuestos</text>
+<rect x="16" y="184" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="218.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="223.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >2</text>
+<text x="66" y="223.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Perfilado</text>
+<rect x="262" y="184" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="212" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Elige la muestra y contacta</text>
+<text x="278" y="232" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >a las personas</text>
+<rect x="722" y="184" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="212" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Redacta perfiles y mensajes de contacto</text>
+<text x="738" y="232" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Lleva el registro de consentimiento por persona</text>
+<rect x="16" y="260" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="294.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="299.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >3</text>
+<text x="66" y="299.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >La guía</text>
+<rect x="262" y="260" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="288" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Revisa la guía y decide cómo trabaja</text>
+<text x="278" y="308" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >el equipo en la sala</text>
+<rect x="722" y="260" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="288" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Arma la guía (tope: dos páginas impresas)</text>
+<text x="738" y="308" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >y el protocolo de antes, durante y después</text>
+<rect x="16" y="336" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="370.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="375.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >4</text>
+<text x="66" y="375.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >El campo</text>
+<rect x="262" y="336" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="364" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Hace las 10-12 entrevistas. Nadie las</text>
+<text x="278" y="384" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >hace por vos</text>
+<rect x="722" y="336" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="364" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Procesa cada una: nota, evidencia, retro y</text>
+<text x="738" y="384" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >feedback sobre cómo entrevistaste</text>
+<rect x="16" y="412" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="446.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="451.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >5</text>
+<text x="66" y="451.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Síntesis</text>
+<rect x="262" y="412" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="440" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Decide en cada checkpoint qué patrones,</text>
+<text x="278" y="460" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >insights y principios quedan</text>
+<rect x="722" y="412" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="440" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Fichas de caso, patrones, borradores y</text>
+<text x="738" y="460" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >verificadores de citas. Sugiere un consejo</text>
+<rect x="16" y="488" width="230" height="68" rx="8" fill="#F6F8FA" stroke="#475467" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="42" cy="522.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="527.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >6</text>
+<text x="66" y="520.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Ideación</text>
+<text x="66" y="538.0" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >a demanda</text>
+<rect x="262" y="488" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="516" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Propone conceptos con la AI y decide</text>
+<text x="278" y="536" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >en el gate</text>
+<rect x="722" y="488" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="516" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Propone 3-5 conceptos desde las preguntas</text>
+<text x="738" y="536" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >«¿Cómo podríamos…?» y los puntúa</text>
+<rect x="16" y="564" width="230" height="68" rx="8" fill="#F6F8FA" stroke="#475467" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="42" cy="598.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="603.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >7</text>
+<text x="66" y="596.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Prototipo y validación</text>
+<text x="66" y="614.0" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >a demanda</text>
+<rect x="262" y="564" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="592" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Aporta el prototipo y modera las</text>
+<text x="278" y="612" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >sesiones con la gente</text>
+<rect x="722" y="564" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="592" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Arma la guía de tareas y procesa cada</text>
+<text x="738" y="612" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >sesión. No construye el prototipo</text>
+<rect x="16" y="640" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="674.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="679.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >8</text>
+<text x="66" y="679.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Informe</text>
+<rect x="262" y="640" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="668" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Revisa el borrador y define qué ve</text>
+<text x="278" y="688" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >cada audiencia</text>
+<rect x="722" y="640" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="668" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Escribe el informe de una página con lo</text>
+<text x="738" y="688" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >que ya tiene evidencia. No agrega nada</text>
+<text x="600" y="738" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="middle" >La AI prepara, ordena y propone. La persona hace lo que no se delega y decide en cada gate.</text>
+</svg>
+</div>
+<p class="hint">Deslizá para ver el diagrama completo.</p>
+<figcaption>Diagrama 2. Qué hace la persona y qué hace la AI en cada fase. También como archivo suelto: <code>diagramas/02-reparto-persona-ai.svg</code>.</figcaption>
+</figure>
+<section class="col">
+<p>Tres cosas se repiten en el reparto.</p>
+<ol>
+<li><strong>Lo presencial y lo humano es tuyo.</strong> Hacer las entrevistas y moderar las sesiones de validación. La AI guía la validación, pero no construye el prototipo.</li>
+<li><strong>Lo que se puede redactar, ordenar y chequear es de la AI.</strong> Pre-llena documentos, procesa transcripciones, cuenta cuántas personas sostienen cada patrón y verifica que cada cita exista.</li>
+<li><strong>Un archivo nace cuando entrás a su fase.</strong> La instalación deja once archivos y siete son tuyos. El resto se escribe cuando llegás, en tu idioma, ya relleno con lo que el proyecto sabe.</li>
+</ol>
+<p>La AI no inventa datos de tu negocio. Si falta evidencia, lo dice en vez de rellenar.</p>
+<p>El consentimiento va firmado antes de la primera sesión y queda registrado por persona en <code>2-profiling/recruiting.md</code>. Sin permiso registrado, ese material no se usa para compartir.</p>
+</section>
+
+<section id="criterio" class="col">
+<h2>Tu criterio pesa más en dos lugares: el brief y la bajada a principios</h2>
+<h3>Primero, el brief</h3>
+<p>En la fase 1 co-creás con la AI el desafío de diseño, en formato «¿Cómo podríamos…?» (en inglés, <em>How might we</em>, o HMW). Ese desafío es el hilo que sostiene el proceso. El método fija dos reglas. No busques un desafío que justifique el producto que ya tenés en mente. Y que no sea ni demasiado amplio ni demasiado específico.</p>
+<p>También aprobás el plan: qué piezas se hacen, en qué orden y quién las hace.</p>
+<h3>Después, la bajada de las entrevistas a los principios</h3>
+<p>La síntesis (fase 5) corre en cinco sub-etapas, y <strong>cada una termina con un checkpoint humano</strong>. La regla del método es: el verificador filtra, el investigador decide. Ninguna sub-etapa cierra solo con el veredicto de un chequeo.</p>
+</section>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="t3 d3" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t3">De la entrevista al principio de diseño</title>
+<desc id="d3">Cadena de cinco etapas: material crudo, evidencia, patrones, insights y principios. Debajo de cada etapa, qué hace la AI y qué decide la persona. Antes de la cadena, la persona define el desafío en el brief y aprueba el plan.</desc>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<text x="600" y="34" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >De la entrevista al principio: dónde decidís vos</text>
+<rect x="16" y="52" width="1168" height="50" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="34" y="74" font-size="15" fill="#9A4A07" font-weight="bold" text-anchor="start" >Antes de la cadena: el brief.</text>
+<text x="34" y="94" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Vos definís el desafío («¿Cómo podríamos…?») con la AI y aprobás el plan. De ahí cuelga lo que sigue.</text>
+<text x="16" y="150" font-size="13" fill="#475467" font-weight="bold" text-anchor="start" >Etapa</text>
+<rect x="16" y="232" width="88" height="120" rx="8" fill="#0B6B63" stroke="#0B6B63" stroke-width="1"/>
+<text x="60" y="286" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA AI</text>
+<text x="60" y="306" font-size="13" fill="#FFFFFF" font-weight="normal" text-anchor="middle" >hace</text>
+<rect x="16" y="364" width="88" height="118" rx="8" fill="#9A4A07" stroke="#9A4A07" stroke-width="1"/>
+<text x="60" y="418" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >VOS</text>
+<text x="60" y="438" font-size="13" fill="#FFFFFF" font-weight="normal" text-anchor="middle" >decidís</text>
+<rect x="112" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="212.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Material crudo</text>
+<text x="212.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >4-field/_raw/</text>
+<path d="M315,169 L325,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="112" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="124" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Procesa cada entrevista:</text>
+<text x="124" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >nota con citas literales</text>
+<text x="124" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >y retro de la guía</text>
+<rect x="112" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="124" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Hacés la entrevista y</text>
+<text x="124" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >dejás el material en</text>
+<text x="124" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >la carpeta de campo</text>
+<rect x="330" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="430.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Evidencia</text>
+<text x="430.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >_engine/evidence.md</text>
+<path d="M533,169 L543,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="330" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="342" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Una ficha de caso por</text>
+<text x="342" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >persona, con cita y línea.</text>
+<text x="342" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Verifica cada cita contra</text>
+<text x="342" y="316.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >la transcripción</text>
+<rect x="330" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="342" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís qué citas y qué</text>
+<text x="342" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >fichas se sostienen</text>
+<rect x="548" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="648.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Patrones</text>
+<text x="648.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<path d="M751,169 L761,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="548" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="560" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Agrupa por lo que dicen,</text>
+<text x="560" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >antes de mirar tus</text>
+<text x="560" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >preguntas. Cuenta personas</text>
+<rect x="548" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="560" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís qué patrones</text>
+<text x="560" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >valen y qué ejes de</text>
+<text x="560" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >tensión son reales</text>
+<rect x="766" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="866.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Insights</text>
+<text x="866.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<path d="M969,169 L979,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar3)"/>
+<rect x="766" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="778" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Un autor redacta lecturas.</text>
+<text x="778" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Otras voces y un revisor</text>
+<text x="778" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en contra las desafían</text>
+<rect x="766" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="778" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Reescribís, suavizás o</text>
+<text x="778" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >mantenés cada insight</text>
+<rect x="984" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="1084.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Principios</text>
+<text x="1084.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/principles.md</text>
+<rect x="984" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="996" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Deriva reglas y las traza</text>
+<text x="996" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >hasta la cita. Un chequeo</text>
+<text x="996" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >recorre toda la cadena</text>
+<rect x="984" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="996" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís cuáles quedan.</text>
+<text x="996" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Lo leen en frío 2-3</text>
+<text x="996" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >personas de afuera</text>
+<rect x="16" y="498" width="1168" height="62" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5"/>
+<text x="34" y="522" font-size="14.5" fill="#1B2433" font-weight="bold" text-anchor="start" >El verificador filtra, la persona decide. Ninguna etapa cierra solo con el veredicto de un chequeo.</text>
+<text x="34" y="545" font-size="14.5" fill="#475467" font-weight="normal" text-anchor="start" >Si un principio no baja hasta una cita de alguien real, no es un principio: es una opinión.</text>
+</svg>
+</div>
+<p class="hint">Deslizá para ver el diagrama completo.</p>
+<figcaption>Diagrama 3. La cadena de evidencia, de la entrevista cruda al principio de diseño. En cada etapa, qué hace la AI y qué decidís vos. También como archivo suelto: <code>diagramas/03-cadena-de-evidencia.svg</code>.</figcaption>
+</figure>
+<section class="col">
+<p>Las sub-etapas, en orden:</p>
+<ol>
+<li><strong>Guía de análisis (opcional).</strong> Antes de analizar, escribís qué aprendiste en el campo, qué buscar y qué sesgos vigilar. Anotás además <em>el refutador</em>: la observación que tumbaría tu propia hipótesis. Un revisor la busca a propósito.</li>
+<li><strong>Evidencia.</strong> Una ficha por persona, con cada dato atado a su cita y a su línea de transcripción. Después viene el chequeo de citas.</li>
+<li><strong>Patrones.</strong> Se agrupa primero por lo que dice la evidencia y recién después se cruza con tus preguntas de investigación. Si lo hacés al revés, agrupás con el marco que ya tenías.</li>
+<li><strong>Insights.</strong> Un solo autor los escribe como lecturas, no como resúmenes. Otras voces los discuten y un revisor arma el mejor caso en contra de cada uno.</li>
+<li><strong>Principios.</strong> Se derivan, se les da un ID y se trazan hasta la evidencia. Antes de cerrar, dos o tres personas ajenas al proyecto leen cada principio solas, en frío, y dicen con sus palabras qué pide hacer. Un principio que necesita el resto del debrief para entenderse se reescribe o se fusiona con otro.</li>
+</ol>
+<h3>Cuando la decisión es difícil: el consejo</h3>
+<p>Cuando una decisión es difícil, podés convocar al consejo: un equipo multidisciplinario que te presiona desde lentes distintas, como en un equipo de IDEO. Algunos perfiles:</p>
+<ul>
+<li>Un <strong>economista</strong>, que mira incentivos y costos.</li>
+<li>Un <strong>sociólogo</strong>, que cuestiona el contexto cultural.</li>
+<li>Un <strong>filósofo</strong>, que pelea por las definiciones y los supuestos.</li>
+<li>Un <strong>artista</strong>, que abre analogías.</li>
+<li>Un <strong>dueño de pyme</strong>, que trae la realidad operativa.</li>
+<li>Alguien de <strong>growth</strong>, que mira canales y lenguaje.</li>
+<li>Un <strong>taxista</strong>, para bajar a tierra cuando el equipo se pone demasiado experto.</li>
+</ul>
+<p>También hay tecnólogo, experto del rubro, UXer e investigador cualitativo. La Guía propone entre tres y cinco, con una justificación corta de cada uno. Vos confirmás, sumás o sacás. La regla es combinar al menos tres lentes distintas, para forzar un desacuerdo útil.</p>
+<p>El consejo funciona de dos maneras. En modo generar, las voces laterales producen lecturas y nunca revisan. En modo revisar, expertos del oficio juzgan una pieza y nunca inventan.</p>
+</section>
+
+<section id="instalar" class="col">
+<h2>Se instala pegando un mensaje, y arranca con una conversación</h2>
+<h3>Instalación</h3>
+<p>La forma más corta: copiá este mensaje y pegalo en Claude o en Codex.</p>
+<pre><code>Install this repo for me: https://github.com/brunogiel/Empat.ia</code></pre>
+<p>Tu asistente te pide permiso, clona el repo (por defecto en <code>~/Empat.ia</code>), te explica de qué se trata y arranca con vos.</p>
+<p>Hay una instalación global opcional, para tener el método en todos tus proyectos sin pegar el link cada vez. Se corre desde la carpeta del repo clonado:</p>
+<pre><code>./install.sh claude
+./install.sh codex</code></pre>
+<p>El primero instala los skills en <code>~/.claude/skills/</code> y el segundo en <code>~/.codex/skills/</code>. Son dos: <code>discovery-guide</code> (el método) y <code>process-interview</code> (convierte una entrevista terminada en nota, evidencia y feedback). Después lo invocás con «use Empat.ia» desde cualquier proyecto.</p>
+<h3>El primer encuentro</h3>
+<p>Si el proyecto todavía no tiene carpeta <code>discovery/</code>, la Guía no la crea de entrada. Primero conversa. Te explica qué es el método y qué te va a pedir. Después hace <strong>una sola ronda de preguntas</strong>, solo con lo que todavía le falta saber:</p>
+<ol>
+<li>¿Cómo se llama el proyecto y de qué trata, en una línea?</li>
+<li>¿Qué decisión querés destrabar o qué hipótesis querés validar?</li>
+<li>¿Ya tenés un usuario en mente o todavía es difuso?</li>
+<li>¿Hay investigación previa o arrancamos de cero?</li>
+<li>¿Cuánto tiempo querés dedicarle a esta etapa de discovery?</li>
+</ol>
+<p>Recién con tus respuestas te ofrece crear el espacio. Antes te pregunta en qué idioma trabajás, porque toda la carpeta se escribe en ese idioma, no solo la charla. Si decís que sí, la AI corre por vos el script <code>scripts/init_project.py</code>, con ese idioma y el nombre de tu proyecto.</p>
+<p>Al terminar existen once archivos. Después la carpeta crece, fase por fase, hasta esto (resumido):</p>
+<pre><code>discovery/
+  0-README.md            el mapa: dónde estoy, qué abro ahora
+  1-desk-research/       brief.md  market.md  knowledge.md  sources/
+  2-profiling/           0-README.md  profiles.md  recruiting.md
+  3-guide/               0-README.md  guide.md  process.md
+  4-field/               0-README.md  0-index.md  notes.md  INT-001-name-surname.md  _raw/
+  5-debrief/             0-README.md  findings.md  principles.md
+  6-ideation/            0-README.md  concepts.md                  (a demanda)
+  7-validation/          0-README.md  tasks.md  VAL-001-name-surname.md  (a demanda)
+  8-report/              0-README.md  summary.md
+  _engine/               state.yaml  assumptions.md  decisions.md  evidence.md  budgets.yaml
+  AGENTS.md  CLAUDE.md   dos punteros para que cualquier asistente sepa qué es esta carpeta</code></pre>
+<h3>Los dos comandos que más vas a usar</h3>
+<ul>
+<li><strong>«Cómo vamos»</strong> o <strong>«status»</strong>, en cualquier momento. La AI lee <code>_engine/state.yaml</code> y te devuelve un resumen corto: etapa y avance, entrevistas hechas contra la meta, última actividad y acción recomendada.</li>
+<li><strong>Algo como «procesá esta entrevista»</strong>, cada vez que terminás una. Activa <code>process-interview</code>: arma la nota, extrae la evidencia, actualiza el índice y propone qué preguntar distinto la próxima vez. Una entrevista por vez: cruzar patrones es trabajo de la síntesis, no de este paso.</li>
+</ul>
+</section>
+
+<section id="final" class="col">
+<h2>Te llevás principios de diseño que bajan hasta una cita</h2>
+<p>El entregable central son los <strong>principios de diseño</strong>: reglas de decisión rastreables hasta lo que dijo alguien. Cada uno trae un título, una regla y, cuando corresponde, su pregunta «¿Cómo podríamos…?». Además apunta a los IDs de la evidencia que lo sostiene. Los usás para decidir tres cosas:</p>
+<ul>
+<li><strong>Producto:</strong> qué construir y qué dejar afuera, cómo priorizar funciones, cómo resolver dilemas de diseño cuando aparecen.</li>
+<li><strong>Comunicación con los usuarios:</strong> qué palabras usar, qué prometer y qué no, cómo hablarle a cada perfil.</li>
+<li><strong>Estrategia:</strong> dónde apostar, qué segmento priorizar, qué oportunidades valen la pena.</li>
+</ul>
+<p>Junto con los principios llegan los patrones, los insights, las mejores citas y las preguntas «¿Cómo podríamos…?» que abren la ideación. El método termina, los principios se quedan.</p>
+<p>La prueba para cualquier principio es la misma: ¿baja hasta una cita de una persona real? Si no, es una opinión.</p>
+</section>
+
+<section id="mapa" class="col">
+<h2>Para ubicarte: mirá qué archivos existen en tu carpeta</h2>
+<p>La carpeta te dice hasta dónde llegaste. El estado dice qué terminaste. Con esta tabla cruzás las dos cosas: buscá el archivo que apareció más recientemente y leé la fila.</p>
+</section>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" role="img" aria-labelledby="t4 d4" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t4">Mapa: dónde estás en el proceso</title>
+<desc id="d4">Tabla de ocho filas para ubicarse: qué archivo aparece en la carpeta discovery, en qué fase está el proyecto y qué archivo abrir ahora. Incluye tres reglas para leer el mapa.</desc>
+<rect width="1200" height="736" fill="#FFFFFF"/>
+<text x="600" y="34" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >Mapa: dónde estás en el proceso</text>
+<rect x="16" y="52" width="1168" height="38" rx="6" fill="#1B2433" stroke="#1B2433" stroke-width="1"/>
+<text x="70" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Lo que ves en tu carpeta discovery/</text>
+<text x="654" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Estás en</text>
+<text x="918" y="77" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="start" >Abrí ahora</text>
+<line x1="40" y1="130" x2="40" y2="564" stroke="#1B2433" stroke-width="3"/>
+<rect x="64" y="100" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="127.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="132.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >1</text>
+<text x="80" y="121" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Solo lo instalado: 11 archivos y</text>
+<text x="80" y="140" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >el brief con lo que contaste</text>
+<text x="654" y="132.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Investigación previa</text>
+<rect x="914" y="110" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="132.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >1-desk-research/brief.md</text>
+<rect x="64" y="162" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="189.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="194.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >2</text>
+<text x="80" y="183" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparecen profiles.md y recruiting.md</text>
+<text x="80" y="202" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en 2-profiling/</text>
+<text x="654" y="194.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Perfilado</text>
+<rect x="914" y="172" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="194.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >2-profiling/recruiting.md</text>
+<rect x="64" y="224" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="251.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="256.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >3</text>
+<text x="80" y="253" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece guide.md en 3-guide/</text>
+<text x="654" y="256.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >La guía</text>
+<rect x="914" y="234" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="256.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >3-guide/guide.md</text>
+<rect x="64" y="286" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="313.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="318.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >4</text>
+<text x="80" y="307" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece 0-index.md y una nota</text>
+<text x="80" y="326" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >INT-001-name-surname.md</text>
+<text x="654" y="318.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >El campo</text>
+<rect x="914" y="296" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="318.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >4-field/0-index.md</text>
+<rect x="64" y="348" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="375.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="380.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >5</text>
+<text x="80" y="369" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparecen findings.md y principles.md</text>
+<text x="80" y="388" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en 5-debrief/</text>
+<text x="654" y="380.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Síntesis</text>
+<rect x="914" y="358" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="380.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<rect x="64" y="410" width="1120" height="54" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="40" cy="437.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="442.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >6</text>
+<text x="80" y="439" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece concepts.md en 6-ideation/</text>
+<text x="654" y="442.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Ideación (a demanda)</text>
+<rect x="914" y="420" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="442.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >6-ideation/concepts.md</text>
+<rect x="64" y="472" width="1120" height="54" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="40" cy="499.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="504.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >7</text>
+<text x="80" y="501" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece tasks.md en 7-validation/</text>
+<text x="654" y="504.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Validación (a demanda)</text>
+<rect x="914" y="482" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="504.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >7-validation/tasks.md</text>
+<rect x="64" y="534" width="1120" height="54" rx="8" fill="#FFFFFF" stroke="#C3CBD6" stroke-width="1.5"/>
+<circle cx="40" cy="561.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="40" y="566.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >8</text>
+<text x="80" y="563" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Aparece summary.md en 8-report/</text>
+<text x="654" y="566.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Informe</text>
+<rect x="914" y="544" width="262" height="34" rx="6" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1"/>
+<text x="1045" y="566.0" font-size="12.5" fill="#0B6B63" font-weight="bold" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >8-report/summary.md</text>
+<rect x="16" y="600" width="1168" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="34" y="626" font-size="15" fill="#9A4A07" font-weight="bold" text-anchor="start" >Tres reglas para leer este mapa</text>
+<text x="34" y="650" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >1. Una carpeta aparece cuando entrás a su fase, no cuando la cerrás. Para saber si está cerrada, preguntale a la AI.</text>
+<text x="34" y="672" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >2. Si no sabés dónde estás, escribí «cómo vamos» o «status»: la AI lee _engine/state.yaml y te contesta.</text>
+<text x="34" y="694" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >3. Una fase que falta puede ser una fase que tu plan salteó (queda anotado qué suponés al saltarla).</text>
+</svg>
+</div>
+<p class="hint">Deslizá para ver el diagrama completo.</p>
+<figcaption>Diagrama 4. Cómo ubicarte según los archivos que existen en <code>discovery/</code>. También como archivo suelto: <code>diagramas/04-donde-estas.svg</code>.</figcaption>
+</figure>
+<section class="col">
+<p>Un caso para practicar: si ves <code>4-field/0-index.md</code> y una nota <code>INT-001-…</code>, estás en el campo. Abrís el índice, que es también el tracker de entrevistas con consentimiento y huecos, y ves cuántas entrevistas llevás contra las 10-12 de la meta. Si pasaron más de siete días y el contador sigue en cero, el método te lo va a decir.</p>
+<p>Dentro de la síntesis hay un segundo nivel: <code>_engine/state.yaml</code> guarda una marca por sub-etapa (de la 5a.0 a la 5a.4), y ninguna arranca hasta que la anterior cierra.</p>
+</section>
+
+<section class="col">
+<h2>Cierre</h2>
+<p>Con esto alcanza para arrancar: pegás el mensaje, contestás cinco preguntas y usás «cómo vamos» para ubicarte. Lo difícil queda en el campo: 10-12 entrevistas tuyas y al menos una semana de dedicación.</p>
+<div class="distill">
+<p class="big">La AI prepara, ordena y chequea. Vos hablás con la gente y decidís qué se sostiene.</p>
+<p class="why">Un principio de diseño sin una persona real detrás es una opinión, y el método existe para que no se te cuele ninguna.</p>
+</div>
+</section>
+
+<section class="col">
+<h2>Para seguir</h2>
+<ul>
+<li><strong><a href="https://github.com/brunogiel/Empat.ia#readme">README del repo</a>.</strong> Es la fuente de esta lección: requisitos, las ocho piezas, el consejo y la privacidad. Leelo primero. Los cuatro documentos están en inglés.</li>
+<li><strong><a href="https://github.com/brunogiel/Empat.ia/blob/main/docs/method-architecture.md">docs/method-architecture.md</a>.</strong> Cómo está armado por dentro: estados, zonas de la carpeta, gates y modos del consejo. Útil si vas a tocar el método.</li>
+<li><strong><a href="https://github.com/brunogiel/Empat.ia/blob/main/workflows/user-discovery/steps/5a-debrief.md">workflows/user-discovery/steps/5a-debrief.md</a>.</strong> Las cinco sub-etapas de la síntesis con sus verificadores. Acá se ve en detalle dónde decide la persona.</li>
+<li><strong><a href="https://github.com/brunogiel/Empat.ia/blob/main/docs/reference-map.md">docs/reference-map.md</a>.</strong> De dónde salió el método. Entre las referencias están el <em>Field Guide to Human-Centered Design</em> y el <em>Design Kit</em> de IDEO.org.</li>
+</ul>
+</section>
+
+<section class="col">
+<h2>Autochequeo</h2>
+<details><summary>1. ¿Qué parte del proceso no puede delegarse a la AI?</summary><p>Las entrevistas con usuarios reales (10-12, hechas por vos) y las decisiones de cada checkpoint: el verificador filtra, vos decidís. La AI tampoco construye el prototipo de la validación.</p></details>
+<details><summary>2. Tenés una carpeta <code>discovery/</code> con <code>3-guide/guide.md</code> pero sin <code>4-field/0-index.md</code>. ¿Dónde estás?</summary><p>En la fase 3 (la guía). Los archivos aparecen cuando entrás a la fase, no cuando la cerrás. Para saber si la guía está cerrada, preguntá «cómo vamos». Y si tu plan saltea algo, el orden puede no ser el de los números.</p></details>
+<details><summary>3. ¿Qué convierte a una frase en un principio de diseño?</summary><p>Que se pueda trazar hasta evidencia: cada principio sale de un insight, cada insight de patrones, y los patrones de citas reales. Sin esa cadena es una opinión.</p></details>
+</section>
+
+<footer>Empat.ia, lección a fondo, 2026-12-17. Basada en la versión 3.4.2 del repo.</footer>
+</div>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});</script>
+</body>
+</html>

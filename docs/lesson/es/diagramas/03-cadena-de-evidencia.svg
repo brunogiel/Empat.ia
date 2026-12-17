@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">De la entrevista al principio de diseño</title>
+<desc id="d">Cadena de cinco etapas: material crudo, evidencia, patrones, insights y principios. Debajo de cada etapa, qué hace la AI y qué decide la persona. Antes de la cadena, la persona define el desafío en el brief y aprueba el plan.</desc>
+<rect width="1200" height="580" fill="#FFFFFF"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<text x="600" y="34" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >De la entrevista al principio: dónde decidís vos</text>
+<rect x="16" y="52" width="1168" height="50" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="34" y="74" font-size="15" fill="#9A4A07" font-weight="bold" text-anchor="start" >Antes de la cadena: el brief.</text>
+<text x="34" y="94" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Vos definís el desafío («¿Cómo podríamos…?») con la AI y aprobás el plan. De ahí cuelga lo que sigue.</text>
+<text x="16" y="150" font-size="13" fill="#475467" font-weight="bold" text-anchor="start" >Etapa</text>
+<rect x="16" y="232" width="88" height="120" rx="8" fill="#0B6B63" stroke="#0B6B63" stroke-width="1"/>
+<text x="60" y="286" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA AI</text>
+<text x="60" y="306" font-size="13" fill="#FFFFFF" font-weight="normal" text-anchor="middle" >hace</text>
+<rect x="16" y="364" width="88" height="118" rx="8" fill="#9A4A07" stroke="#9A4A07" stroke-width="1"/>
+<text x="60" y="418" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >VOS</text>
+<text x="60" y="438" font-size="13" fill="#FFFFFF" font-weight="normal" text-anchor="middle" >decidís</text>
+<rect x="112" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="212.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Material crudo</text>
+<text x="212.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >4-field/_raw/</text>
+<path d="M315,169 L325,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="112" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="124" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Procesa cada entrevista:</text>
+<text x="124" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >nota con citas literales</text>
+<text x="124" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >y retro de la guía</text>
+<rect x="112" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="124" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Hacés la entrevista y</text>
+<text x="124" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >dejás el material en</text>
+<text x="124" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >la carpeta de campo</text>
+<rect x="330" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="430.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Evidencia</text>
+<text x="430.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >_engine/evidence.md</text>
+<path d="M533,169 L543,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="330" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="342" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Una ficha de caso por</text>
+<text x="342" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >persona, con cita y línea.</text>
+<text x="342" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Verifica cada cita contra</text>
+<text x="342" y="316.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >la transcripción</text>
+<rect x="330" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="342" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís qué citas y qué</text>
+<text x="342" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >fichas se sostienen</text>
+<rect x="548" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="648.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Patrones</text>
+<text x="648.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<path d="M751,169 L761,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="548" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="560" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Agrupa por lo que dicen,</text>
+<text x="560" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >antes de mirar tus</text>
+<text x="560" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >preguntas. Cuenta personas</text>
+<rect x="548" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="560" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís qué patrones</text>
+<text x="560" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >valen y qué ejes de</text>
+<text x="560" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >tensión son reales</text>
+<rect x="766" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="866.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Insights</text>
+<text x="866.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/findings.md</text>
+<path d="M969,169 L979,169" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="766" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="778" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Un autor redacta lecturas.</text>
+<text x="778" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Otras voces y un revisor</text>
+<text x="778" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >en contra las desafían</text>
+<rect x="766" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="778" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Reescribís, suavizás o</text>
+<text x="778" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >mantenés cada insight</text>
+<rect x="984" y="120" width="200" height="98" rx="10" fill="#FFFFFF" stroke="#1B2433" stroke-width="2"/>
+<text x="1084.0" y="152" font-size="18" fill="#1B2433" font-weight="bold" text-anchor="middle" >Principios</text>
+<text x="1084.0" y="184" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" >5-debrief/principles.md</text>
+<rect x="984" y="232" width="200" height="120" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="996" y="258.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Deriva reglas y las traza</text>
+<text x="996" y="277.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >hasta la cita. Un chequeo</text>
+<text x="996" y="297.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >recorre toda la cadena</text>
+<rect x="984" y="364" width="200" height="118" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="996" y="390.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Decidís cuáles quedan.</text>
+<text x="996" y="409.5" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >Lo leen en frío 2-3</text>
+<text x="996" y="429.0" font-size="14" fill="#1B2433" font-weight="normal" text-anchor="start" >personas de afuera</text>
+<rect x="16" y="498" width="1168" height="62" rx="8" fill="#F6F8FA" stroke="#C3CBD6" stroke-width="1.5"/>
+<text x="34" y="522" font-size="14.5" fill="#1B2433" font-weight="bold" text-anchor="start" >El verificador filtra, la persona decide. Ninguna etapa cierra solo con el veredicto de un chequeo.</text>
+<text x="34" y="545" font-size="14.5" fill="#475467" font-weight="normal" text-anchor="start" >Si un principio no baja hasta una cita de alguien real, no es un principio: es una opinión.</text>
+</svg>

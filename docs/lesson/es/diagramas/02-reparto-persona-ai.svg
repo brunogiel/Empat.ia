@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Reparto entre la persona y la AI en cada fase</title>
+<desc id="d">Para cada una de las ocho fases, qué hace la persona y qué hace la AI. La persona hace las entrevistas, modera las sesiones de validación y decide en cada gate. La AI prepara, procesa, verifica y redacta.</desc>
+<rect width="1200" height="760" fill="#FFFFFF"/>
+<text x="600" y="38" font-size="24" fill="#1B2433" font-weight="bold" text-anchor="middle" >Quién hace qué en cada fase</text>
+<rect x="16" y="58" width="230" height="40" rx="6" fill="#1B2433" stroke="#1B2433" stroke-width="1"/>
+<text x="131" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >FASE</text>
+<rect x="262" y="58" width="444" height="40" rx="6" fill="#9A4A07" stroke="#9A4A07" stroke-width="1"/>
+<text x="484.0" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA PERSONA (vos)</text>
+<rect x="722" y="58" width="462" height="40" rx="6" fill="#0B6B63" stroke="#0B6B63" stroke-width="1"/>
+<text x="953.0" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >LA AI (Claude o Codex)</text>
+<rect x="16" y="108" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="142.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="147.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >1</text>
+<text x="66" y="147.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Investigación previa</text>
+<rect x="262" y="108" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="136" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Cuenta el proyecto, acuerda el desafío</text>
+<text x="278" y="156" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >y aprueba el plan de piezas</text>
+<rect x="722" y="108" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="136" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Pregunta, pre-llena el brief, investiga el</text>
+<text x="738" y="156" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >mercado con fuentes y separa hechos de supuestos</text>
+<rect x="16" y="184" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="218.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="223.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >2</text>
+<text x="66" y="223.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Perfilado</text>
+<rect x="262" y="184" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="212" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Elige la muestra y contacta</text>
+<text x="278" y="232" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >a las personas</text>
+<rect x="722" y="184" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="212" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Redacta perfiles y mensajes de contacto</text>
+<text x="738" y="232" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Lleva el registro de consentimiento por persona</text>
+<rect x="16" y="260" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="294.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="299.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >3</text>
+<text x="66" y="299.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >La guía</text>
+<rect x="262" y="260" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="288" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Revisa la guía y decide cómo trabaja</text>
+<text x="278" y="308" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >el equipo en la sala</text>
+<rect x="722" y="260" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="288" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Arma la guía (tope: dos páginas impresas)</text>
+<text x="738" y="308" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >y el protocolo de antes, durante y después</text>
+<rect x="16" y="336" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="370.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="375.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >4</text>
+<text x="66" y="375.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >El campo</text>
+<rect x="262" y="336" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="364" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Hace las 10-12 entrevistas. Nadie las</text>
+<text x="278" y="384" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >hace por vos</text>
+<rect x="722" y="336" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="364" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Procesa cada una: nota, evidencia, retro y</text>
+<text x="738" y="384" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >feedback sobre cómo entrevistaste</text>
+<rect x="16" y="412" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="446.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="451.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >5</text>
+<text x="66" y="451.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Síntesis</text>
+<rect x="262" y="412" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="440" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Decide en cada checkpoint qué patrones,</text>
+<text x="278" y="460" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >insights y principios quedan</text>
+<rect x="722" y="412" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="440" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Fichas de caso, patrones, borradores y</text>
+<text x="738" y="460" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >verificadores de citas. Sugiere un consejo</text>
+<rect x="16" y="488" width="230" height="68" rx="8" fill="#F6F8FA" stroke="#475467" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="42" cy="522.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="527.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >6</text>
+<text x="66" y="520.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Ideación</text>
+<text x="66" y="538.0" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >a demanda</text>
+<rect x="262" y="488" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="516" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Propone conceptos con la AI y decide</text>
+<text x="278" y="536" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >en el gate</text>
+<rect x="722" y="488" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="516" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Propone 3-5 conceptos desde las preguntas</text>
+<text x="738" y="536" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >«¿Cómo podríamos…?» y los puntúa</text>
+<rect x="16" y="564" width="230" height="68" rx="8" fill="#F6F8FA" stroke="#475467" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="42" cy="598.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="603.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >7</text>
+<text x="66" y="596.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Prototipo y validación</text>
+<text x="66" y="614.0" font-size="13" fill="#475467" font-weight="normal" text-anchor="start" >a demanda</text>
+<rect x="262" y="564" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="592" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Aporta el prototipo y modera las</text>
+<text x="278" y="612" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >sesiones con la gente</text>
+<rect x="722" y="564" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="592" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Arma la guía de tareas y procesa cada</text>
+<text x="738" y="612" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >sesión. No construye el prototipo</text>
+<rect x="16" y="640" width="230" height="68" rx="8" fill="#FFFFFF" stroke="#1B2433" stroke-width="1.5"/>
+<circle cx="42" cy="674.0" r="15" fill="#1B2433" stroke="none" stroke-width="1.5"/>
+<text x="42" y="679.0" font-size="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" >8</text>
+<text x="66" y="679.0" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="start" >Informe</text>
+<rect x="262" y="640" width="444" height="68" rx="8" fill="#FDF1DC" stroke="#E3A94F" stroke-width="1.5"/>
+<text x="278" y="668" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Revisa el borrador y define qué ve</text>
+<text x="278" y="688" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >cada audiencia</text>
+<rect x="722" y="640" width="462" height="68" rx="8" fill="#DDF3EF" stroke="#5BB5A8" stroke-width="1.5"/>
+<text x="738" y="668" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >Escribe el informe de una página con lo</text>
+<text x="738" y="688" font-size="14.5" fill="#1B2433" font-weight="normal" text-anchor="start" >que ya tiene evidencia. No agrega nada</text>
+<text x="600" y="738" font-size="15" fill="#1B2433" font-weight="bold" text-anchor="middle" >La AI prepara, ordena y propone. La persona hace lo que no se delega y decide en cada gate.</text>
+</svg>

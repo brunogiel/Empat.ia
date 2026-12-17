@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.3 - 2026-12-17
+
+A lesson in Spanish.
+
+- **A self-contained lesson in Spanish** in `docs/lesson/es/`: one HTML file with four diagrams (the
+  eight pieces, who does what, the chain of evidence, where you are), also as loose SVG files.
+  The README links it and shows the phase diagram.
+
 ## 3.4.2 - 2026-12-09
 
 Lessons from closing validation rounds.
